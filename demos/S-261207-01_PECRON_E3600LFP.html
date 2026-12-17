@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PECRON E3600LFP Home Backup & Peak-Rate Payback Calculator</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background:#F6F4EF; color:#18181B; margin:0; padding:24px; }
+  .banner { max-width:940px; margin:0 auto 14px; background:#18181B; color:#FAFAFA; padding:10px 16px; border-radius:10px; font-size:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  body.clean .banner { display:none; }
+  .card { max-width:940px; margin:0 auto; background:#fff; border:1px solid #E4E1D8; border-radius:18px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.06); }
+  .head { padding:24px 28px; border-bottom:1px solid #E4E1D8; background:#FAF9F5; }
+  .tag { display:inline-block; font-size:11px; font-weight:800; color:#8C2D19; background:#FEF2F2; padding:3px 10px; border-radius:999px; margin-bottom:8px; letter-spacing:0.06em; }
+  h1 { margin:0 0 6px; font-size:22px; font-weight:800; }
+  .sub { margin:0; font-size:13.5px; color:#52525B; }
+  .grid { display:grid; grid-template-columns:1.05fr 0.95fr; }
+  @media(max-width:760px){ .grid{ grid-template-columns:1fr; } }
+  .left { padding:24px 28px; border-right:1px solid #E4E1D8; }
+  .right { padding:24px 28px; background:#FAF9F6; display:flex; flex-direction:column; justify-content:space-between; }
+  .row { margin-bottom:20px; }
+  .top { display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; margin-bottom:6px; }
+  .val { color:#8C2D19; font-weight:800; font-size:16px; }
+  input[type=range] { width:100%; accent-color:#8C2D19; }
+  .hero-box { background:#ECFDF3; border:1px solid #A7F3D0; border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+  .hero-k { font-size:11px; font-weight:800; color:#1E6B4B; letter-spacing:0.05em; text-transform:uppercase; }
+  .hero-n { font-size:36px; font-weight:900; color:#064E3B; margin:4px 0; }
+  .hero-s { font-size:13px; color:#065F46; }
+  .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid #E4E1D8; border-radius:10px; padding:12px 14px; }
+  .kpi-l { font-size:11.5px; color:#52525B; }
+  .kpi-v { font-size:20px; font-weight:800; margin-top:4px; }
+  .cta { width:100%; background:#18181B; color:#fff; border:none; padding:13px 16px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; }
+  .foot { font-size:11px; color:#71717A; margin-top:10px; line-height:1.4; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <span>定制转换原型演示（基于公开商品页参数：https://www.pecron.com/products/pecron-e3600lfp-portable-power-station-3600w-3072wh）｜诊断病灶：首屏堆满逆变器与Voc电压参数，缺少北美家庭TOU峰谷套利与停电冰柜止损的交互回本算账器</span>
+  <button onclick="document.body.classList.toggle('clean')" style="background:#27272A;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;">切换纯净录屏视图</button>
+</div>
+<div class="card">
+  <div class="head">
+    <span class="tag">INTERACTIVE BUYER PAYBACK & ROI WIDGET · ZERO-BACKEND SHOPIFY EMBED</span>
+    <h1>PECRON E3600LFP Home Backup & Peak-Rate Payback Calculator</h1>
+    <p class="sub">See how fast 3.07 kWh LFP backup + TOU peak shaving and storm food-spoilage protection pay back your $999 unit.</p>
+  </div>
+  <div class="grid">
+    <div class="left">
+      <div class="row">
+        <div class="top"><span>Monthly Household Electric Bill</span><span class="val" id="v1"></span></div>
+        <input type="range" id="s1" min="120" max="800" step="10" value="320" oninput="upd()">
+      </div>
+      <div class="row">
+        <div class="top"><span>Utility Peak Tariff (4 PM – 9 PM)</span><span class="val" id="v2"></span></div>
+        <input type="range" id="s2" min="0.24" max="0.66" step="0.02" value="0.48" oninput="upd()">
+      </div>
+      <div class="row">
+        <div class="top"><span>24h Power Outages Covered / Year ($320 fridge food saved each)</span><span class="val" id="v3"></span></div>
+        <input type="range" id="s3" min="0" max="6" step="1" value="2" oninput="upd()">
+      </div>
+    </div>
+    <div class="right">
+      <div>
+        <div class="hero-box">
+          <div class="hero-k">ESTIMATED BUYER PAYBACK / SAVINGS</div>
+          <div class="hero-n" id="hero"></div>
+          <div class="hero-s" id="subhero"></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-l">3-Year Net Wallet Gain</div><div class="kpi-v" id="k1"></div></div>
+          <div class="kpi"><div class="kpi-l">Annual Peak-Shaving Arbitrage</div><div class="kpi-v" id="k2"></div></div>
+        </div>
+      </div>
+      <div>
+        <button class="cta">Add PECRON E3600LFP ($999) to Cart — Lock In My Payback →</button>
+        <div class="foot">Public-spec interactive conversion prototype built by Feige Outbound Studio. Ready for 1-line Shopify PDP embed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function upd() {
+  document.getElementById('v1').textContent = '$' + document.getElementById('s1').value + '/mo';
+  document.getElementById('v2').textContent = '$' + Number(document.getElementById('s2').value).toFixed(2) + '/kWh';
+  document.getElementById('v3').textContent = '' + document.getElementById('s3').value + ' outages';
+  
+          const bill = Number(document.getElementById('s1').value);
+          const peak = Number(document.getElementById('s2').value);
+          const out = Number(document.getElementById('s3').value);
+          const spread = Math.max(0.10, peak - 0.14);
+          const arb = Math.min(bill * 12 * 0.65, 3.07 * 0.88 * spread * 320);
+          const saved = Math.round(arb + out * 320);
+          const mos = Math.max(3, Math.round((999.0 / Math.max(1, saved)) * 12));
+          const net3yr = saved * 3 - 999.0;
+          document.getElementById('hero').textContent = '$' + saved.toLocaleString() + ' / yr';
+          document.getElementById('subhero').textContent = 'Recovers 100% of your $999 E3600LFP price in ~' + mos + ' months';
+          document.getElementById('k1').textContent = '+$' + Math.max(0, Math.round(net3yr)).toLocaleString();
+          document.getElementById('k2').textContent = '$' + Math.round(arb).toLocaleString() + '/yr';
+        
+}
+if (new URLSearchParams(location.search).get('clean') === '1') document.body.classList.add('clean');
+upd();
+</script>
+</body>
+</html>

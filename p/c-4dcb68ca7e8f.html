@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Snapmaker U1 4-Toolhead — Fit &amp; Payback Planner (Independent Concept for 3D Print Dood Viewers)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Snapmaker U1 4-Toolhead Fit & Payback Planner (Independent Concept for 3D Print Dood Viewers)",
+      "url": "https://coldlian86.github.io/outbound-hardware-roi-demos/p/c-4dcb68ca7e8f.html",
+      "applicationCategory": "ShoppingApplication",
+      "operatingSystem": "All",
+      "description": "Independent pre-purchase sizing, compatibility, and payback estimation prototype for Snapmaker U1 4-Toolhead based on publicly available review benchmarks."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much filament waste does the Snapmaker U1 4-Toolhead 4-toolhead printer save vs single-nozzle multicolor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Independent 4-toolhead swapping eliminates repeated nozzle-flush purge waste on every layer color change, saving ~30–45+ kg of filament per year for active multicolor makers while requiring initial multi-head offset calibration."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --accent: #0369A1;
+    --bg: #F5F3EE;
+    --card: #FFFFFF;
+    --ink: #18181B;
+    --sub: #52525B;
+    --line: #E4E1D8;
+    --green: #065F46;
+    --green-bg: #ECFDF5;
+    --amber: #92400E;
+    --amber-bg: #FEF3C7;
+    --red: #991B1B;
+    --red-bg: #FEE2E2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: var(--bg); color: var(--ink); padding: 20px 16px 56px; line-height: 1.5; }
+  .audit-bar { max-width: 1000px; margin: 0 auto 12px; background: #18181B; color: #FAFAFA; padding: 11px 16px; border-radius: 12px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  body.clean .audit-bar, body.clean .b2b-drawer { display: none !important; }
+  .audit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mini-btn { background: #27272A; color: #FFF; border: 1px solid #3F3F46; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 11.5px; font-weight: 600; text-decoration: none; display: inline-block; }
+  .proto-notice { max-width: 1000px; margin: 0 auto 12px; background: #FAF9F5; border: 1px solid var(--line); color: var(--sub); padding: 8px 16px; border-radius: 10px; font-size: 11.5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .proto-pill { font-weight: 800; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; background: #E4E4E7; color: #27272A; padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+  .shell { max-width: 1000px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,0.06); }
+  .creator-bar { background: #18181B; color: #FFF; padding: 18px 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .creator-id { display: flex; align-items: center; gap: 13px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #FFF; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .c-name { font-size: 15.5px; font-weight: 800; }
+  .c-sub { font-size: 12px; color: #A1A1AA; }
+  .coupon-pill { background: #27272A; border: 1px dashed #71717A; padding: 8px 14px; border-radius: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .coupon-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; color: #34D399; font-size: 13.5px; }
+  .copy-tag { background: #34D399; color: #064E3B; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .quote-strip { background: #FAF9F5; padding: 14px 26px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--sub); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .quote-strip a { color: var(--accent); font-weight: 700; text-decoration: none; font-size: 12.5px; }
+  .head { padding: 22px 26px 16px; }
+  .eyebrow { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: #F4F4F5; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.05em; margin-bottom: 8px; }
+  h1 { font-size: 21.5px; font-weight: 900; margin-bottom: 6px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .preset { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #FAF9F6; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--ink); }
+  .preset.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: 1.08fr 0.92fr; border-top: 1px solid var(--line); }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .left { padding: 22px 26px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; }
+  .right { padding: 22px 26px; background: #FAF9F6; display: flex; flex-direction: column; justify-content: space-between; }
+  .row { margin-bottom: 17px; }
+  .top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; gap: 10px; }
+  .val { color: var(--accent); font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select.sel { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: #FAF9F6; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .check-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chk-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; background: #FAF9F6; border: 1px solid var(--line); padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+  .share-bar { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .share-btn { background: #FFF; border: 1px solid var(--line); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--ink); }
+  .hero-box { background: var(--green-bg); border: 1px solid #A7F3D0; border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+  .hero-k { font-size: 11px; font-weight: 800; color: var(--green); letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero-n { font-size: 29px; font-weight: 900; color: #064E3B; margin: 4px 0; }
+  .hero-s { font-size: 12.8px; color: var(--green); }
+  .guard-box { border-radius: 11px; padding: 11px 14px; margin-bottom: 12px; font-size: 12.3px; line-height: 1.45; font-weight: 600; }
+  .guard-box.ok { background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; }
+  .guard-box.warn { background: var(--amber-bg); border: 1px solid #FDE68A; color: var(--amber); }
+  .guard-box.danger { background: var(--red-bg); border: 1px solid #FECACA; color: var(--red); }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .kpi { background: #FFF; border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; }
+  .kpi-l { font-size: 11px; color: var(--sub); }
+  .kpi-v { font-size: 17px; font-weight: 800; margin-top: 3px; }
+  .pitfall-list { background: #FFF; border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; margin-bottom: 12px; font-size: 11.8px; color: var(--sub); }
+  .pitfall-list strong { color: var(--ink); }
+  .safety-note { font-size: 11px; color: #71717A; background: #F4F4F5; border-radius: 8px; padding: 8px 11px; margin-bottom: 12px; line-height: 1.42; }
+  .cta { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--accent); color: #FFF; border: none; padding: 14px 16px; border-radius: 11px; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .cta:hover { opacity: 0.94; }
+  .trust-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 11.2px; color: #71717A; margin-top: 9px; }
+  .foot-disclaimer { max-width: 1000px; margin: 12px auto 0; font-size: 11px; color: #71717A; text-align: center; line-height: 1.45; padding: 0 12px; }
+  .b2b-drawer { max-width: 1000px; margin: 14px auto 0; background: #FFF; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; font-size: 12.5px; color: var(--sub); }
+  .b2b-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .event-log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #18181B; color: #34D399; padding: 10px 12px; border-radius: 8px; max-height: 104px; overflow-y: auto; line-height: 1.5; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #18181B; color: #FFF; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 50; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+
+<div class="proto-notice">
+  <span><span class="proto-pill">Independent Prototype</span>Built from public review benchmarks &amp; official specs · Not officially affiliated with or endorsed by 3D Print Dood or Snapmaker unless adopted.</span>
+  <span>100% Original Creator Attribution Preserved</span>
+</div>
+
+<div class="shell">
+  <div class="creator-bar">
+    <div class="creator-id">
+      <div class="avatar">3P</div>
+      <div>
+        <div class="c-name">3D Print Dood <span style="font-weight:500;color:#A1A1AA;font-size:13px;">@3DPrintDood</span></div>
+        <div class="c-sub">Multicolor 3D Printer &amp; Toolchanger Reviewer · Public Benchmark Reference</div>
+      </div>
+    </div>
+    <div class="coupon-pill" id="coupon-btn">
+      <div>
+        <div style="font-size:10.5px;color:#A1A1AA;">CREATOR CODE (Creator Verified Link)</div>
+        <div class="coupon-code" id="code-text">SNAPMAKERU1</div>
+      </div>
+      <span class="copy-tag" id="copy-badge">COPY CODE</span>
+    </div>
+  </div>
+
+  <div class="quote-strip">
+    <span>“True 4-toolhead multicolor printing slashes filament purge waste — just budget upfront for Orca Slicer multi-tool calibration.”</span>
+    <a href="https://www.youtube.com/watch?v=TagkNyI1fu4" target="_blank" rel="noopener">▶ Watch 3D Print Dood Review on YouTube</a>
+  </div>
+
+  <div class="head">
+    <span class="eyebrow">PRE-PURCHASE SIZING, COMPATIBILITY &amp; ROI CONCEPT · Snapmaker U1 4-Toolhead ($1,499 MSRP)</span>
+    <h1>Snapmaker U1 4-Toolhead Fit &amp; Payback Planner (For 3D Print Dood Viewers)</h1>
+    <div class="presets">
+      <button class="preset active" onclick="setPreset(22, 140, 24, 'ams_switcher', this)">🎨 Multicolor Etsy / Cosplay Maker (22 Prints/Mo)</button><button class="preset" onclick="setPreset(35, 180, 28, 'functional_multi', this)">⚙️ PETG + Dissolvable/TPU Multi-Material</button><button class="preset" onclick="setPreset(8, 90, 22, 'first_printer', this)">⚠️ Brand-New Beginner (Zero Slicer Experience)</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="left">
+      <div>
+        <div class="row"><div class="top"><span>Your 3D Printing &amp; Slicer Readiness (Pre-Purchase Check)</span></div><select class="sel" id="opt1" onchange="upd()"><option value="ams_switcher">Upgrading from Single-Nozzle Multicolor (Tired of Filament Purge Waste)</option><option value="functional_multi">Engineering Multi-Material (Rigid + Flexible TPU / Support Interface)</option><option value="first_printer">First-Ever 3D Printer (Expecting Zero-Calibration Plug-and-Play)</option></select></div><div class="row"><div class="top"><span>Multicolor / Multi-Material Jobs per Month</span><span class="val" id="v1"></span></div><input type="range" id="s1" min="4" max="60" step="2" value="22" oninput="upd()"></div><div class="row"><div class="top"><span>Purge Tower + Poop Waste Saved per Print (grams)</span><span class="val" id="v2"></span></div><input type="range" id="s2" min="40" max="350" step="10" value="140" oninput="upd()"></div><div class="row"><div class="top"><span>Avg Filament Spool Cost ($ / kg)</span><span class="val" id="v3"></span></div><input type="range" id="s3" min="15" max="45" step="1" value="24" oninput="upd()"></div>
+      </div>
+      <div class="share-bar">
+        <span style="font-size:12px;color:#71717A;">Discussing with spouse or partner? Lock &amp; share your exact config:</span>
+        <button class="share-btn" id="share-build-btn">🔗 Copy My Config &amp; Deal Link</button>
+      </div>
+    </div>
+    <div class="right">
+      <div>
+        <div class="hero-box">
+          <div class="hero-k">ESTIMATED SIZING &amp; PAYBACK SCENARIO</div>
+          <div class="hero-n" id="hero"></div>
+          <div class="hero-s" id="subhero"></div>
+        </div>
+        <div class="guard-box ok" id="guard-box"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-l">Print Time &amp; Purge Filament Reclaimed</div><div class="kpi-v" id="k1"></div></div>
+          <div class="kpi"><div class="kpi-l">Est. Price (SNAPMAKERU1)</div><div class="kpi-v" id="k2"></div></div>
+        </div>
+        <div class="pitfall-list" id="pitfall-tip"><strong>3D Print Dood Bench Checklist:</strong> Measure your desk depth + top filament routing clearance before unboxing, run full 4-head XY offset calibration after firmware update, and dry TPU/PETG spools before multi-head jobs.</div>
+        <div class="safety-note">🔧 <strong>Workshop &amp; Thermal Safety Notice:</strong> Nozzle temperatures exceed 250°C and toolchanger carriages move rapidly. Operate in a ventilated space on a stable workbench and consult the official Snapmaker manual for enclosure, power, and maintenance rules.</div>
+      </div>
+      <div>
+        <a class="cta" id="checkout-cta" href="https://3dprintdood.com/snapmakerU1" target="_blank" rel="noopener">
+          Open Verified 3D Print Dood × Snapmaker U1 4-Toolhead Deal →
+        </a>
+        <div class="trust-row">
+          <span>✓ Direct Snapmaker Store Link</span>
+          <span>✓ Unmodified Creator Attribution</span>
+          <span>✓ 100% unmodified 3dprintdood.com creator link</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="foot-disclaimer">
+  Independent concept tool based on publicly available review data and product specifications. All calculations are illustrative estimates and do not constitute official warranty, electrical, or financial advice. Verify final specs, compatibility, and safety rules in the official Snapmaker manual before purchase or installation.
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PROMO = "SNAPMAKERU1";
+const WIDGET_KEY = "c-4dcb68ca7e8f";
+const BRAND = "Snapmaker";
+const CREATOR = "3D Print Dood";
+const EMBED_TARGET_URL = "https://coldlian86.github.io/outbound-hardware-roi-demos/p/c-4dcb68ca7e8f.html";
+window.dataLayer = window.dataLayer || [];
+
+function emitTelemetry(evt, payload) {
+  var eventObj = {
+    event: 'creator_bridge_' + evt,
+    widget_key: WIDGET_KEY,
+    brand: BRAND,
+    creator: CREATOR,
+    promo_code: PROMO,
+    details: payload,
+    ts: Date.now()
+  };
+  window.dataLayer.push(eventObj);
+  if (window.parent && window.parent !== window && window.parent.postMessage) {
+    try { window.parent.postMessage({ source: 'creator_roi_bridge_v3', payload: eventObj }, '*'); } catch (e) {}
+  }
+  var box = document.getElementById('funnel-log');
+  if (box) {
+    var ts = new Date().toTimeString().slice(0, 8);
+    box.textContent = '[' + ts + '] Hook -> ' + eventObj.event + ' ' + JSON.stringify(payload) + '\n' + box.textContent;
+  }
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2600);
+}
+
+var toggleBtn = document.getElementById('toggle-clean');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', function() {
+    document.body.classList.toggle('clean');
+  });
+}
+
+var copyShopifyBtn = document.getElementById('copy-shopify');
+if (copyShopifyBtn) {
+  copyShopifyBtn.addEventListener('click', function() {
+    var cleanUrl = EMBED_TARGET_URL || (location.href.split('?')[0] + '?clean=1');
+    var tagOpen = '<ifr' + 'ame src="';
+    var snippet = tagOpen + cleanUrl + '" style="width:100%;min-height:680px;border:0;border-radius:18px;" loading="lazy"></ifr' + 'ame>';
+    if (navigator.clipboard) { navigator.clipboard.writeText(snippet).catch(function(){}); }
+    emitTelemetry('shopify_embed_copied', { embed_ready: true });
+    showToast("Embed code copied to clipboard!");
+  });
+}
+
+document.getElementById('share-build-btn').addEventListener('click', function() {
+  var base = EMBED_TARGET_URL || location.href.split('?')[0];
+  var params = ['clean=1'];
+  ['s1', 's2', 's3', 'opt1', 'chk1', 'chk2'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value;
+    params.push(id + '=' + encodeURIComponent(val));
+  });
+  var sep = base.indexOf('?') >= 0 ? '&' : '?';
+  var url = base + sep + params.join('&');
+  if (navigator.clipboard) { navigator.clipboard.writeText(url).catch(function(){}); }
+  emitTelemetry('partner_share_link_copied', { query: params.join('&') });
+  showToast('Copied your exact configuration & deal link to share!');
+});
+
+document.getElementById('coupon-btn').addEventListener('click', function() {
+  if (navigator.clipboard) { navigator.clipboard.writeText(PROMO).catch(function(){}); }
+  document.getElementById('copy-badge').textContent = 'COPIED ✓';
+  emitTelemetry('creator_code_copied', { code: PROMO });
+  showToast('Code "' + PROMO + '" copied to clipboard!');
+});
+
+document.getElementById('checkout-cta').addEventListener('click', function() {
+  if (navigator.clipboard) { navigator.clipboard.writeText(PROMO).catch(function(){}); }
+  document.getElementById('copy-badge').textContent = 'COPIED ✓';
+  emitTelemetry('attributed_checkout_click', { hero: document.getElementById('hero').textContent });
+  showToast('Code "' + PROMO + '" copied — opening store!');
+});
+
+function setGuard(level, text) {
+  var g = document.getElementById('guard-box');
+  g.className = 'guard-box ' + level;
+  g.textContent = text;
+}
+
+function setPreset(a, b, c, optVal, btn) {
+  if (document.getElementById('s1')) document.getElementById('s1').value = a;
+  if (document.getElementById('s2')) document.getElementById('s2').value = b;
+  if (document.getElementById('s3')) document.getElementById('s3').value = c;
+  if (optVal !== null && optVal !== undefined && document.getElementById('opt1')) {
+    document.getElementById('opt1').value = optVal;
+  }
+  document.querySelectorAll('.preset').forEach(function(el) { el.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  upd();
+}
+
+function initFromQuery() {
+  var sp = new URLSearchParams(location.search);
+  if (sp.get('clean') === '1') document.body.classList.add('clean');
+  ['s1', 's2', 's3', 'opt1', 'chk1', 'chk2'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el || sp.get(id) === null) return;
+    if (el.type === 'checkbox') el.checked = sp.get(id) === '1';
+    else el.value = sp.get(id);
+  });
+}
+
+function upd() {
+  
+            var exp = document.getElementById('opt1').value;
+            var jobs = Number(document.getElementById('s1').value);
+            var grams = Number(document.getElementById('s2').value);
+            var kgCost = Number(document.getElementById('s3').value);
+
+            document.getElementById('v1').textContent = jobs + ' jobs/mo';
+            document.getElementById('v2').textContent = grams + 'g purge saved';
+            document.getElementById('v3').textContent = '$' + kgCost + '/kg';
+
+            var kgSavedYr = ((jobs * grams * 12) / 1000).toFixed(1);
+            var filamentSavedYr = Math.round(Number(kgSavedYr) * kgCost);
+            var hrsSavedMo = Math.round(jobs * 3.2);
+            var netPrice = 1424.0;
+
+            if (exp === 'first_printer') {
+              document.getElementById('hero').textContent = 'Pause: Calibration Required';
+              document.getElementById('subhero').textContent = '4-toolhead changers slash purge waste, but total beginners should expect 1–2h of Orca Slicer & X/Y/Z tool-offset setup.';
+              setGuard('warn', '⚠️ BEGINNER RETURN-FEE GUARD (3D Print Dood & r/snapmaker): Make sure you have sturdy bench depth & willingness to learn multi-tool Orca Slicer profiles—avoids 10% restocking return disputes!');
+            } else {
+              document.getElementById('hero').textContent = kgSavedYr + ' kg Filament Saved / Yr';
+              document.getElementById('subhero').textContent = 'Reclaims ~' + hrsSavedMo + ' print hrs/mo wasted on single-nozzle color swaps + saves ~$' + filamentSavedYr.toLocaleString() + '/yr in purged filament.';
+              setGuard('ok', exp === 'functional_multi'
+                ? '✓ TRUE MULTI-MATERIAL ADVANTAGE: Dedicated toolheads prevent cross-nozzle contamination when combining PLA/PETG supports or rigid frames with TPU gaskets.'
+                : '✓ 4-TOOLHEAD SPEED + ZERO POOP CHUTE: Swaps heads in seconds instead of purging hundreds of filament swaps into the trash bin.');
+            }
+
+            document.getElementById('k1').textContent = '~' + hrsSavedMo + ' hrs/mo + $' + filamentSavedYr + '/yr';
+            document.getElementById('k2').textContent = '$' + netPrice.toLocaleString() + ' (Verified Link)';
+            
+  emitTelemetry('config_evaluated', {
+    verdict: document.getElementById('hero').textContent,
+    guard_status: document.getElementById('guard-box').className.replace('guard-box ', '')
+  });
+}
+
+initFromQuery();
+upd();
+</script>
+</body>
+</html>

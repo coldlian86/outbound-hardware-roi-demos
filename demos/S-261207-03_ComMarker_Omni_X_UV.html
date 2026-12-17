@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComMarker Omni X UV Custom Order Break-Even Calculator</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background:#F6F4EF; color:#18181B; margin:0; padding:24px; }
+  .banner { max-width:940px; margin:0 auto 14px; background:#18181B; color:#FAFAFA; padding:10px 16px; border-radius:10px; font-size:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  body.clean .banner { display:none; }
+  .card { max-width:940px; margin:0 auto; background:#fff; border:1px solid #E4E1D8; border-radius:18px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.06); }
+  .head { padding:24px 28px; border-bottom:1px solid #E4E1D8; background:#FAF9F5; }
+  .tag { display:inline-block; font-size:11px; font-weight:800; color:#8C2D19; background:#FEF2F2; padding:3px 10px; border-radius:999px; margin-bottom:8px; letter-spacing:0.06em; }
+  h1 { margin:0 0 6px; font-size:22px; font-weight:800; }
+  .sub { margin:0; font-size:13.5px; color:#52525B; }
+  .grid { display:grid; grid-template-columns:1.05fr 0.95fr; }
+  @media(max-width:760px){ .grid{ grid-template-columns:1fr; } }
+  .left { padding:24px 28px; border-right:1px solid #E4E1D8; }
+  .right { padding:24px 28px; background:#FAF9F6; display:flex; flex-direction:column; justify-content:space-between; }
+  .row { margin-bottom:20px; }
+  .top { display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; margin-bottom:6px; }
+  .val { color:#8C2D19; font-weight:800; font-size:16px; }
+  input[type=range] { width:100%; accent-color:#8C2D19; }
+  .hero-box { background:#ECFDF3; border:1px solid #A7F3D0; border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+  .hero-k { font-size:11px; font-weight:800; color:#1E6B4B; letter-spacing:0.05em; text-transform:uppercase; }
+  .hero-n { font-size:36px; font-weight:900; color:#064E3B; margin:4px 0; }
+  .hero-s { font-size:13px; color:#065F46; }
+  .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid #E4E1D8; border-radius:10px; padding:12px 14px; }
+  .kpi-l { font-size:11.5px; color:#52525B; }
+  .kpi-v { font-size:20px; font-weight:800; margin-top:4px; }
+  .cta { width:100%; background:#18181B; color:#fff; border:none; padding:13px 16px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; }
+  .foot { font-size:11px; color:#71717A; margin-top:10px; line-height:1.4; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <span>定制转换原型演示（基于公开商品页参数：https://commarker.com/omni-x-uv-laser-engraver/spec）｜诊断病灶：规格页罗列355nm波长参数，缺少针对北美Etsy定制卖家与礼品店主的接单回本单数计算器（71单即回本）</span>
+  <button onclick="document.body.classList.toggle('clean')" style="background:#27272A;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;">切换纯净录屏视图</button>
+</div>
+<div class="card">
+  <div class="head">
+    <span class="tag">INTERACTIVE BUYER PAYBACK & ROI WIDGET · ZERO-BACKEND SHOPIFY EMBED</span>
+    <h1>ComMarker Omni X UV Custom Order Break-Even Calculator</h1>
+    <p class="sub">Built for Etsy sellers, crystal/metal customizers & gift shops: see exact custom orders needed to pay off your $2,699 Omni X UV.</p>
+  </div>
+  <div class="grid">
+    <div class="left">
+      <div class="row">
+        <div class="top"><span>Net Profit per Personalized Item (Crystal / Tumbler / Gift)</span><span class="val" id="v1"></span></div>
+        <input type="range" id="s1" min="15" max="120" step="5" value="38" oninput="upd()">
+      </div>
+      <div class="row">
+        <div class="top"><span>Custom Orders Fulfilled per Week</span><span class="val" id="v2"></span></div>
+        <input type="range" id="s2" min="5" max="80" step="5" value="25" oninput="upd()">
+      </div>
+      <div class="row">
+        <div class="top"><span> rush-outsourcing Fees Saved per Month</span><span class="val" id="v3"></span></div>
+        <input type="range" id="s3" min="0" max="800" step="50" value="200" oninput="upd()">
+      </div>
+    </div>
+    <div class="right">
+      <div>
+        <div class="hero-box">
+          <div class="hero-k">ESTIMATED BUYER PAYBACK / SAVINGS</div>
+          <div class="hero-n" id="hero"></div>
+          <div class="hero-s" id="subhero"></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-l">Est. Monthly Gross Margin</div><div class="kpi-v" id="k1"></div></div>
+          <div class="kpi"><div class="kpi-l">Year-1 Net Profit After Machine</div><div class="kpi-v" id="k2"></div></div>
+        </div>
+      </div>
+      <div>
+        <button class="cta">Add ComMarker Omni X UV ($2,699) to Cart — Lock In My Payback →</button>
+        <div class="foot">Public-spec interactive conversion prototype built by Feige Outbound Studio. Ready for 1-line Shopify PDP embed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function upd() {
+  document.getElementById('v1').textContent = '$' + document.getElementById('s1').value + '/order';
+  document.getElementById('v2').textContent = '' + Number(document.getElementById('s2').value).toFixed(0) + ' orders/wk';
+  document.getElementById('v3').textContent = '$' + document.getElementById('s3').value + '/mo';
+  
+          const margin = Number(document.getElementById('s1').value);
+          const wk = Number(document.getElementById('s2').value);
+          const outsource = Number(document.getElementById('s3').value);
+          const orders = Math.ceil(2699.0 / Math.max(1, margin));
+          const weeks = (orders / Math.max(1, wk)).toFixed(1);
+          const moProfit = Math.round(margin * wk * 4.3 + outsource);
+          document.getElementById('hero').textContent = orders + ' Orders';
+          document.getElementById('subhero').textContent = 'At ' + wk + ' orders/week, your Omni X UV pays off 100% in ' + weeks + ' weeks';
+          document.getElementById('k1').textContent = '$' + moProfit.toLocaleString() + '/mo';
+          document.getElementById('k2').textContent = '+$' + Math.max(0, moProfit * 12 - 2699.0).toLocaleString();
+        
+}
+if (new URLSearchParams(location.search).get('clean') === '1') document.body.classList.add('clean');
+upd();
+</script>
+</body>
+</html>
